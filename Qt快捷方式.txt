@@ -1,0 +1,9 @@
+Alt+enter    快速补充头文件
+Ctrl+左键    查看定义
+Alt + ⬅       切换回去
+Alt + ➡      切换上一个
+选中类按F1在助手中查看
+
+注：用MSVC的时候编译会出现找不到QMainWindow头文件
+解决：在.pro文件里加 QMAKE_PROJECT_DEPTH = 0
+

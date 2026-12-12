@@ -1,0 +1,10 @@
+git本地代码推送远程空仓库流程
+	cd /你的/项目
+	git init
+	# 写好 .gitignore
+	git add .
+	git commit -m "初始提交"
+	git branch -M main
+	git remote add origin https://github.com/你的用户名/你的仓库名.git
+	git push -u origin main
+
