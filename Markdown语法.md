@@ -23,3 +23,5 @@ Ctrl+B 加粗
 转义	\*
 
 **Ctrle + alt + E 切换预览模式**
+
+note

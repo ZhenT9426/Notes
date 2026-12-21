@@ -8,3 +8,32 @@ git本地代码推送远程空仓库流程
 	git remote add origin https://github.com/你的用户名/你的仓库名.git
 	git push -u origin main
 
+git创建本地分支并推送远程：
+1.确保当前在最新主干
+	git checkout main
+	git pull origin main
+2.创建并切换到新分支
+	git checkout -b 分支名
+	等价于
+	git branch 分支名
+	git checkout 分支名
+3.开发并提交
+	git status
+	git add .
+	git commit
+4.首次推送远程
+	git push -u origin 分支名
+	注：-u把本地分支和远程分支关联，首次推送后后续可直接git push
+如果远程已经存在分支：
+	git pull origin 分支名 --rebase
+	git push
+或者先拉取再推送
+	git fetch origin
+	git rebase origin/分支名
+	git push
+
+常用检查命令：
+git branch -vv              # 查看本地分支及关联的远程分支
+git branch -a               # 查看所有本地和远程分支
+git status                  # 查看当前分支和改动状态
+git log --oneline --graph   # 查看提交历史
