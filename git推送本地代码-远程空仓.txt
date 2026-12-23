@@ -37,3 +37,19 @@ git branch -vv              # 查看本地分支及关联的远程分支
 git branch -a               # 查看所有本地和远程分支
 git status                  # 查看当前分支和改动状态
 git log --oneline --graph   # 查看提交历史
+
+git 本地修改提交记录
+	1.git rebase -i变基命令
+		(1)git status查看确定没有未提交的更改
+		(2)找到父提交的哈希值 git lig --oneline查看
+		(3)变基git rebase -i <父提交哈希>
+		(4)标记要删除的提交 注意冲突处理以及文件增减关系
+		(5)保存并退出： 冲突合并完之后使用git add . 和git rebase ---continue
+		(6)中止操作： git rebase --abort回到操作之前的状态
+
+git 修改本地提交的信息
+	git reset --soft HEAD~3
+	git commit 写提交信息
+	注：如果已经push推送远程，可能会出现不同步问题
+	需要解决：(安全的强制推送方式)
+				git push --force-with-lease origin <分支名>
